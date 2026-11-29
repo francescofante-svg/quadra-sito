@@ -510,5 +510,6 @@ html{overflow-x:hidden}@supports (overflow:clip){html{overflow-x:clip}}body{over
   var s=leggi(); if(s==='si') avvia(); else if(s===null) b.hidden=false;
 })();
 </script>
+<script>document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("summary");if(s&&e.detail>0)s.blur()});</script>
 </body>
 </html>

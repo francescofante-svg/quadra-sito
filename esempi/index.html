@@ -516,5 +516,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   var s=leggi(); if(s==='si') avvia(); else if(s===null) b.hidden=false;
 })();
 </script>
+<script>document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("summary");if(s&&e.detail>0)s.blur()});</script>
 </body>
 </html>
