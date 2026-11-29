@@ -21,7 +21,7 @@ Importi non soggetti a IVA.
 - Farsi trovare dagli assistenti IA: 290 € poi da 690 €. Sempre più persone chiedono a ChatGPT invece che a Google. Facciamo in modo che consigli voi. Per attività che vivono di clienti nuovi.
 
 ## Esempi
-Tre esempi dimostrativi, con nomi inventati: l'IA si ferma su una richiesta di sconto e chiede al titolare; prepara una risposta e aspetta l'approvazione; un sito rifatto in tre stili, provato su telefono e computer.
+Cinque esempi dimostrativi, con nomi inventati: l'IA si ferma su una richiesta di sconto e chiede al titolare; prepara una risposta e aspetta l'approvazione; passa un reclamo al titolare senza rispondere; un sito rifatto in tre stili, provato su telefono e computer; il cliente vede l'anteprima del sito e chiede le correzioni prima della pubblicazione.
 
 ## Come lavoriamo
 - Ci racconti: Due righe, con parole tue. Le domande le facciamo noi.
