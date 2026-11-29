@@ -36,6 +36,12 @@ Importi non soggetti a IVA.
 - Il primo incontro è davvero gratuito? Sì, e senza impegno. Ti resta una pagina scritta, utile anche senza di noi.
 - Dove finiscono i miei dati? Solo dove servono al tuo lavoro. Se un fornitore è fuori dall'Europa, te lo diciamo prima.
 - E se il risultato non mi convince? Vedi i passaggi mentre lavoriamo: si corregge strada facendo, non alla fine.
+- L'IA scrive ai miei clienti senza che io lo sappia? No. Prepara la risposta e aspetta: parte solo quando la approvi tu.
+- E se l'IA sbaglia? Può capitare, come a un collega nuovo. Per questo prima dell'invio controlli tu, e su soldi, sconti e reclami si ferma sempre.
+- Posso spegnerla quando voglio? Sì. I canoni mensili si disdicono senza vincoli.
+- Toglie il lavoro alle mie persone? No. Toglie i compiti ripetitivi: smistare, ricopiare, ricordare. Alle persone resta più tempo per i clienti.
+- Chi legge le mie mail? L'assistente, per prepararti le risposte, e noi quando controlliamo il suo lavoro. Non le vendiamo e non le usiamo per pubblicità.
+- I miei clienti sanno che c'è un'IA? Sì. Glielo diciamo in modo semplice, come chiede la legge. E ogni risposta la approvi tu.
 
 ## Pagine
 - [Quadra · Assistenti IA e automazioni in Veneto e Lombardia](https://quadra-ia.it/)
