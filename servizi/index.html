@@ -101,6 +101,7 @@ details summary::-webkit-details-marker{display:none}
 .srv .corpo li{padding-left:18px;position:relative}
 .srv .corpo li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.45}
 .srv .corpo .no li::before{border-radius:1px;height:1.5px;top:.75em;width:9px}
+.corpo .si li{padding-left:22px}.corpo .si li::before{content:"\2713";background:none;opacity:1;color:var(--verde);font-weight:700;width:auto;height:auto;border-radius:0;top:0}
 form .campo{display:grid;gap:6px}
 form input,form textarea{font:inherit;font-size:16px;width:100%;min-width:0}
 form textarea{min-height:110px;resize:vertical}
@@ -125,9 +126,9 @@ form textarea{min-height:110px;resize:vertical}
 /* Quadra, fusione di Voce e Conversa: la carta calda e i titoli leggeri di Voce, un solo carattere (Geist) in tutto il sito, la chat e gli elenchi raggruppati di Conversa.
    Colori tenui (menta, lavanda, pesca, cielo) su grigio caldo; un solo colore d'azione, un indaco spento. Più pagine, ognuna corta. */
 :root{
-  --bg:#F6F5F3; --card:#FFFFFF; --soft:#EFEDEA; --ink:#1F1C1A; --body:#57524D; --mute:#8A847E; --linea:#E6E3DF;
+  --bg:#F6F5F3; --card:#FFFFFF; --soft:#EFEDEA; --ink:#1F1C1A; --body:#57524D; --mute:#726C66; --linea:#E6E3DF;
   --azione:#4F5DB3; --su-azione:#FFFFFF; --bolla-lei:#E7E3F6; --bolla-noi:#F1EFEC;
-  --menta:#BFE8DB; --lavanda:#D9CFEE; --pesca:#F6D5C0; --cielo:#C8DCF0; --rosa:#F0CED7; --verde:#2F8A62; --focus:#4F5DB3;
+  --menta:#BFE8DB; --lavanda:#D9CFEE; --pesca:#F6D5C0; --cielo:#C8DCF0; --rosa:#F0CED7; --verde:#287853; --focus:#4F5DB3;
   --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
