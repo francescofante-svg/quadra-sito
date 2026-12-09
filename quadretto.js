@@ -1,7 +1,7 @@
 /* Quadretto, l'assistente IA di Quadra. Risponde tramite il ponte su Cloudflare (nessuna chiave qui).
    Nome e mail vanno solo al modulo del sito (come la pagina Contatti), non all'IA. */
 (function(){
-  var PONTE = "__PONTE__";
+  var PONTE = "https://quadretto.quadretto-worker.workers.dev";
   var MODULO = "https://formsubmit.co/ajax/c6223c6c172341c0b728bf7fc959ddfa";
   var CHIAVE = "quadretto-chat-v1";
   var css = ''+
