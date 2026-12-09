@@ -13,11 +13,11 @@
   '.qd-t{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--linea,#E6E3DF)}'+
   '.qd-t .qd-m{width:24px;height:24px}.qd-t b{display:block;font-weight:500}.qd-t small{display:block;color:var(--mute,#6E6862);font-size:12.5px;line-height:1.3}'+
   '.qd-x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft,#EFEDEA);color:var(--ink,#1F1C1A);font-size:22px;cursor:pointer;flex:none}'+
-  '.qd-f{flex:1;overflow-y:auto;padding:12px 12px 6px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}'+
+  '.qd-f{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}'+
   '.qd-b{max-width:86%;padding:8px 12px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}'+
   '.qd-noi{background:var(--bolla-noi,#F1EFEC);align-self:flex-start;border-bottom-left-radius:6px}'+
   '.qd-lei{background:var(--bolla-lei,#E7E3F6);align-self:flex-end;border-bottom-right-radius:6px}'+
-  '.qd-pensa{color:var(--ink,#1F1C1A);font-size:20px;line-height:1;letter-spacing:2px;padding:10px 14px}.qd-pensa span{display:inline-block;animation:qdp 1.2s infinite}.qd-pensa span:nth-child(2){animation-delay:.2s}.qd-pensa span:nth-child(3){animation-delay:.4s}'+
+  '.qd-pensa{color:var(--ink,#1F1C1A);font-size:20px;line-height:1;letter-spacing:2px;padding:10px 14px;flex:none}.qd-b{flex:none}.qd-pensa span{display:inline-block;animation:qdp 1.2s infinite}.qd-pensa span:nth-child(2){animation-delay:.2s}.qd-pensa span:nth-child(3){animation-delay:.4s}'+
   '@keyframes qdp{0%,80%,100%{opacity:.25}40%{opacity:1}}@media(prefers-reduced-motion:reduce){.qd-pensa span{animation:none}}'+
   '.qd-c{display:flex;flex-wrap:wrap;gap:8px}.qd-chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--linea,#E6E3DF);background:var(--card,#fff);color:var(--ink,#1F1C1A);font:14px var(--sans,system-ui);cursor:pointer}'+
   '.qd-mod{align-self:stretch;background:var(--bg,#F6F5F3);border:1px solid var(--azione,#4F5DB3);border-radius:16px;padding:12px;display:grid;gap:8px}'+
@@ -47,7 +47,7 @@
   function salva(){try{sessionStorage.setItem(CHIAVE,JSON.stringify(stato))}catch(e){}}
   var occupato=false;
 
-  function giu(){flusso.scrollTop=flusso.scrollHeight}
+  function giu(){flusso.scrollTop=flusso.scrollHeight;requestAnimationFrame(function(){flusso.scrollTop=flusso.scrollHeight})}
   // il modulo resta sempre in fondo alla chat, sotto l'ultimo messaggio
   function inFondo(){var f=flusso.querySelector('.qd-mod');if(f)flusso.appendChild(f)}
   function bolla(t,chi){var d=document.createElement('p');d.className='qd-b '+(chi==='visitatore'?'qd-lei':'qd-noi');d.textContent=t;var f=flusso.querySelector('.qd-mod');if(f)flusso.insertBefore(d,f);else flusso.appendChild(d);giu();return d}
@@ -78,7 +78,7 @@
     if(stato.storia.length>=40){bolla("Per andare avanti è meglio scriverci: ciao@quadra-ia.it",'assistente');return}
     bolla(q,'visitatore'); stato.storia.push({chi:'visitatore',t:q}); salva();
     occupato=true; invia.disabled=true;
-    var p=bolla('','assistente'); p.classList.add('qd-pensa'); p.innerHTML='<span>•</span><span>•</span><span>•</span>';
+    var p=bolla('','assistente'); p.classList.add('qd-pensa'); p.innerHTML='<span>•</span><span>•</span><span>•</span>'; giu();
     post('/chat',{storia:stato.storia}).then(function(o){
       p.remove(); bolla(o.risposta,'assistente'); stato.storia.push({chi:'assistente',t:o.risposta});
       var nv=stato.storia.filter(function(m){return m.chi==='visitatore'}).length;
