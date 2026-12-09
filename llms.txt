@@ -36,7 +36,7 @@ Cinque esempi dimostrativi, con nomi inventati: l'IA si ferma su una richiesta d
 
 ## Domande frequenti
 - Devo capire di tecnologia? No. Parli come a una persona, al resto pensiamo noi.
-- Il primo incontro è davvero gratuito? Sì, e senza impegno. Ti resta una pagina scritta, utile anche senza di noi.
+- Il primo incontro è davvero gratuito? Sì, e senza impegno. Alla fine ti mandiamo una pagina scritta con i prossimi passi.
 - Dove finiscono i miei dati? Solo dove servono al tuo lavoro. Se un fornitore è fuori dall'Europa, te lo diciamo prima.
 - E se il risultato non mi convince? Vedi i passaggi mentre lavoriamo: si corregge strada facendo, non alla fine.
 - L'IA scrive ai miei clienti senza che io lo sappia? No. Prepara la risposta e aspetta: parte solo quando la approvi tu.
