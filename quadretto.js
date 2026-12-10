@@ -1,8 +1,8 @@
 /* Quadretto, l'assistente IA di Quadra. Risponde tramite il ponte su Cloudflare (nessuna chiave qui).
-   Nome e mail vanno solo al modulo del sito (come la pagina Contatti), non all'IA. */
+   Nome e mail non vanno mai all'IA: il ponte li mette solo nella mail a ciao@quadra-ia.it, a fine chat. */
 (function(){
   var PONTE = "https://quadretto.quadretto-worker.workers.dev";
-  var MODULO = "https://formsubmit.co/ajax/c6223c6c172341c0b728bf7fc959ddfa";
+  var ATTESA = 10*60*1000; // 10 minuti senza scrivere = chiacchierata finita
   var CHIAVE = "quadretto-chat-v1";
   var css = ''+
   '.qd-l{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;background:var(--azione,#4F5DB3);color:var(--su-azione,#fff);border:0;border-radius:999px;padding:0 16px 0 12px;min-height:44px;font:500 15px var(--sans,system-ui);box-shadow:0 8px 24px rgba(30,30,60,.22);cursor:pointer}'+
@@ -23,7 +23,8 @@
   '.qd-mod{align-self:stretch;background:var(--bg,#F6F5F3);border:1px solid var(--azione,#4F5DB3);border-radius:16px;padding:12px;display:grid;gap:8px}'+
   '.qd-mod p{margin:0;color:var(--body,#57524D);font-size:15px}.qd-mod label{font-size:14px;color:var(--mute,#6E6862);display:grid;gap:4px}'+
   '.qd-p .qd-s textarea:focus{border-color:var(--azione,#4F5DB3)}.qd-mod input{font:16px var(--sans,system-ui);padding:8px 12px;border-radius:12px;border:1px solid var(--linea,#E6E3DF);background:var(--card,#fff);color:var(--ink,#1F1C1A);width:100%}'+
-  '.qd-mod .qd-pic{font-size:13px;color:var(--mute,#6E6862)}'+
+  '.qd-mod .qd-pic{font-size:13px;color:var(--mute,#6E6862)}.qd-mod .qd-si{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--body,#57524D)}.qd-mod .qd-si input{width:18px;height:18px;margin:0;accent-color:var(--azione,#4F5DB3)}'+
+  '.qd-fine{align-self:flex-start;flex:none;background:var(--card,#fff);color:var(--azione,#4F5DB3);border:1px solid var(--azione,#4F5DB3);border-radius:999px;padding:6px 14px;font:500 14px var(--sans,system-ui);cursor:pointer}'+
   '.qd-ok{min-height:42px;border-radius:999px;border:0;background:var(--azione,#4F5DB3);color:var(--su-azione,#fff);font:500 16px var(--sans,system-ui);cursor:pointer}'+
   '.qd-s{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--linea,#E6E3DF);padding-bottom:max(10px,env(safe-area-inset-bottom))}'+
   '.qd-p .qd-s textarea{min-height:42px;outline:none;flex:1;font:16px/1.4 var(--sans,system-ui);padding:9px 14px;border-radius:21px;border:1px solid var(--linea,#E6E3DF);background:var(--bg,#F6F5F3);color:var(--ink,#1F1C1A);resize:none;height:42px;max-height:110px}'+
@@ -42,15 +43,15 @@
   document.body.appendChild(lancio); document.body.appendChild(pan);
   var flusso=pan.querySelector('.qd-f'), form=pan.querySelector('.qd-s'), testo=form.querySelector('textarea'), invia=form.querySelector('.qd-i');
 
-  var stato={storia:[],moduloFatto:false,inviato:false,aperta:false};
+  var stato={storia:[],moduloFatto:false,inviato:false,aperta:false,contatto:null,ultimo:0,mandate:0};
   try{var s=JSON.parse(sessionStorage.getItem(CHIAVE)||'null'); if(s&&Array.isArray(s.storia)) stato=s;}catch(e){}
   function salva(){try{sessionStorage.setItem(CHIAVE,JSON.stringify(stato))}catch(e){}}
   var occupato=false;
 
   function giu(){flusso.scrollTop=flusso.scrollHeight;requestAnimationFrame(function(){flusso.scrollTop=flusso.scrollHeight})}
   // il modulo resta sempre in fondo alla chat, sotto l'ultimo messaggio
-  function inFondo(){var f=flusso.querySelector('.qd-mod');if(f)flusso.appendChild(f)}
-  function bolla(t,chi){var d=document.createElement('p');d.className='qd-b '+(chi==='visitatore'?'qd-lei':'qd-noi');d.textContent=t;var f=flusso.querySelector('.qd-mod');if(f)flusso.insertBefore(d,f);else flusso.appendChild(d);giu();return d}
+  function inFondo(){var f=flusso.querySelector('.qd-mod')||flusso.querySelector('.qd-fine');if(f)flusso.appendChild(f)}
+  function bolla(t,chi){var d=document.createElement('p');d.className='qd-b '+(chi==='visitatore'?'qd-lei':'qd-noi');d.textContent=t;var f=flusso.querySelector('.qd-mod')||flusso.querySelector('.qd-fine');if(f)flusso.insertBefore(d,f);else flusso.appendChild(d);giu();return d}
   var SALUTO="Ciao, sono Quadretto, l’assistente di Quadra. Sono un’intelligenza artificiale. Chiedimi pure quello che vuoi, anche se non sai bene da dove cominciare: si parte sempre da lì. Ti racconto cosa facciamo e come lavoriamo.";
 
   function disegna(){
@@ -63,7 +64,8 @@
         var b=document.createElement('button');b.type='button';b.className='qd-chip';b.textContent=q;b.onclick=function(){c.remove();manda(q)};c.appendChild(b)});
       flusso.appendChild(c);
     }
-    if(stato.moduloFatto&&!stato.inviato) modulo();
+    if(stato.moduloFatto&&!stato.contatto) modulo();
+    if(stato.contatto&&!stato.inviato) bottoneFine();
     giu();
   }
   function apri(){pan.hidden=false;lancio.hidden=true;stato.aperta=true;salva();if(!flusso.childNodes.length)disegna();setTimeout(function(){testo.focus()},50)}
@@ -76,13 +78,15 @@
   function manda(q){
     q=(q||'').trim(); if(!q||occupato) return;
     if(stato.storia.length>=40){bolla("Per andare avanti è meglio scriverci: ciao@quadra-ia.it",'assistente');return}
-    bolla(q,'visitatore'); stato.storia.push({chi:'visitatore',t:q}); salva();
+    bolla(q,'visitatore'); stato.storia.push({chi:'visitatore',t:q});
+    if(stato.contatto){ if(stato.inviato){stato.inviato=false;bottoneFine()} tocca(); }
+    salva();
     occupato=true; invia.disabled=true;
     var p=bolla('','assistente'); p.classList.add('qd-pensa'); p.innerHTML='<span>•</span><span>•</span><span>•</span>'; giu();
     post('/chat',{storia:stato.storia}).then(function(o){
       p.remove(); bolla(o.risposta,'assistente'); stato.storia.push({chi:'assistente',t:o.risposta});
       var nv=stato.storia.filter(function(m){return m.chi==='visitatore'}).length;
-      if(!stato.moduloFatto&&(o.azione==='contatto'||nv>=7)){stato.moduloFatto=true;modulo()}
+      if(!stato.moduloFatto&&!stato.contatto&&(o.azione==='contatto'||nv>=7)){stato.moduloFatto=true;modulo()}
       salva();
     }).catch(function(e){
       p.remove();
@@ -93,35 +97,51 @@
   function modulo(){
     if(flusso.querySelector('.qd-mod')){inFondo();giu();return}
     var f=document.createElement('form'); f.className='qd-mod';
-    f.innerHTML='<p>Vuoi il riepilogo di questa chiacchierata? Lasciaci la mail: ti mandiamo i punti toccati e le tue domande, e ci risentiamo per capire insieme come aiutarti.</p>'+
+    f.innerHTML='<p>Ti va di lasciarci la mail? Così non perdiamo il filo: quando abbiamo finito ti scriviamo da ciao@quadra-ia.it e ci risentiamo per capire insieme come aiutarti.</p>'+
       '<label>Come ti chiami<input name="n" autocomplete="name" maxlength="80"></label>'+
       '<label>La tua mail<input name="m" type="email" autocomplete="email" required maxlength="120"></label>'+
-      '<input name="_honey" type="text" tabindex="-1" autocomplete="off" style="display:none">'+
+      '<label class="qd-si"><input name="r" type="checkbox" checked>Mandami anche il riepilogo della chiacchierata</label>'+
       '<p class="qd-pic">Teniamo la chat e la tua mail solo per seguire la tua richiesta. <a href="/privacy/">Privacy</a></p>'+
-      '<button class="qd-ok" type="submit">Mandami il riepilogo</button>';
+      '<button class="qd-ok" type="submit">Lascia la mail</button>';
     f.addEventListener('submit',function(e){
       e.preventDefault();
-      var n=f.n.value.trim(), m=f.m.value.trim(), bt=f.querySelector('button');
+      var n=f.n.value.trim(), m=f.m.value.trim();
       if(!m||m.indexOf('@')<1) return;
-      bt.disabled=true; bt.textContent='Invio in corso…';
-      var chat=stato.storia.map(function(x){return (x.chi==='visitatore'?'Visitatore: ':'Quadretto: ')+x.t}).join('\n');
-      post('/riepilogo',{storia:stato.storia,nome:n}).then(function(o){return o.riepilogo||''},function(){return ''}).then(function(riep){
-        return fetch(MODULO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-          body:JSON.stringify({_subject:'[Quadretto] Chiacchierata dal sito - '+(n||m),_template:'table',_captcha:'false',_honey:f._honey.value,
-            fonte:'Quadretto (chat del sito)',nome:n,email:m,riepilogo_da_mandare:riep||'(non generato: preparalo tu dalla chat)',chat:chat})})
-          .then(function(r){return r.json()});
-      }).then(function(j){
-        if(!(j&&(j.success===true||j.success==='true'))) throw 0;
-        f.remove(); stato.inviato=true;
-        var t="Grazie"+(n?", "+n.split(' ')[0]:"")+". Tra poco ti arriva il riepilogo da ciao@quadra-ia.it. Intanto, se ti viene in mente altro, scrivimi pure qui.";
-        bolla(t,'assistente'); stato.storia.push({chi:'assistente',t:t}); salva();
-      }).catch(function(){
-        bt.disabled=false; bt.textContent='Mandami il riepilogo';
-        bolla("Non sono riuscito a inviare. Riprova, oppure scrivici a ciao@quadra-ia.it",'assistente');
-      });
+      stato.contatto={n:n,m:m,r:!!f.r.checked}; f.remove();
+      var nome=n?", "+n.split(' ')[0]:"";
+      var t=stato.contatto.r?"Grazie"+nome+". Quando abbiamo finito ti mando il riepilogo da ciao@quadra-ia.it. Intanto continua pure a scrivermi: ci metto dentro anche quello.":"Grazie"+nome+". Intanto continua pure a scrivermi, quando abbiamo finito ti scriviamo da ciao@quadra-ia.it.";
+      bolla(t,'assistente'); stato.storia.push({chi:'assistente',t:t}); tocca(); salva(); bottoneFine();
     });
     flusso.appendChild(f); giu();
   }
+
+  // fine chiacchierata: tasto «Ho finito», 10 minuti senza scrivere, oppure uscita dal sito
+  var timer=null;
+  function tocca(){stato.ultimo=Date.now();salva();clearTimeout(timer);timer=setTimeout(function(){concludi('silenzio')},ATTESA)}
+  function bottoneFine(){
+    if(flusso.querySelector('.qd-fine')){inFondo();giu();return}
+    var b=document.createElement('button'); b.type='button'; b.className='qd-fine';
+    b.textContent=stato.contatto&&stato.contatto.r?'Ho finito, mandami il riepilogo':'Ho finito';
+    b.onclick=function(){concludi('tasto')}; flusso.appendChild(b); giu();
+  }
+  function concludi(come){
+    if(!stato.contatto||stato.inviato||!stato.storia.length) return;
+    clearTimeout(timer); stato.inviato=true; stato.mandate=(stato.mandate||0)+1; salva();
+    var b=flusso.querySelector('.qd-fine'); if(b) b.remove();
+    var dati=JSON.stringify({nome:stato.contatto.n,email:stato.contatto.m,vuole_riepilogo:stato.contatto.r,aggiornamento:stato.mandate>1,fine:come,storia:stato.storia});
+    // text/plain: arriva anche mentre la pagina si chiude
+    try{fetch(PONTE+'/contatto',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:dati}).catch(function(){})}catch(e){}
+    if(come==='tasto'){
+      var t=stato.contatto.r?"Fatto: tra poco ti arriva il riepilogo da ciao@quadra-ia.it. Se ti viene in mente altro, scrivimi pure qui.":"Fatto, grazie della chiacchierata. Se ti viene in mente altro, scrivimi pure qui.";
+      bolla(t,'assistente'); stato.storia.push({chi:'assistente',t:t}); salva();
+    }
+  }
+  // un link interno non chiude la chiacchierata; uscire dal sito sì
+  var interno=false;
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.host===location.host)interno=true},true);
+  window.addEventListener('pagehide',function(){if(!interno)concludi('uscita')});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&stato.contatto&&!stato.inviato&&stato.ultimo&&Date.now()-stato.ultimo>ATTESA)concludi('silenzio')});
+  if(stato.contatto&&!stato.inviato&&stato.ultimo){ if(Date.now()-stato.ultimo>ATTESA) concludi('silenzio'); else {clearTimeout(timer);timer=setTimeout(function(){concludi('silenzio')},ATTESA-(Date.now()-stato.ultimo))} }
 
   form.addEventListener('submit',function(e){e.preventDefault();var q=testo.value;testo.value='';testo.style.height='';manda(q)});
   testo.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&window.matchMedia('(hover:hover)').matches){e.preventDefault();form.requestSubmit()}});
