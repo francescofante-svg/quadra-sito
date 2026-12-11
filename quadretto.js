@@ -43,6 +43,14 @@
   var flusso=pan.querySelector('.qd-f'), form=pan.querySelector('.qd-s'), testo=form.querySelector('textarea'), invia=form.querySelector('.qd-i');
 
   var stato={storia:[],moduloFatto:false,inviato:false,aperta:false};
+  // SICUREZZA: parole di pericolo riconosciute senza IA, così la risposta giusta arriva sempre
+  // (anche oltre il limite dei messaggi, se l'IA è ferma o se c'è un errore).
+  var PERICOLO=/(ammazz|uccider[mt]i|suicid|farla finita|farmi del male|faccio del male|farmi male|togliermi la vita|non voglio pi[uù] vivere|voglio morire|vorrei morire|meglio morire|vorrei sparire|non ce la faccio pi[uù]|non ne posso pi[uù]|buttarmi (gi[uù]|dal|sotto)|impiccar|tagliarmi|autolesion)/i;
+  var SOS=["Mi fermo un attimo, perché quello che scrivi conta più di tutto il resto. Se pensi di farti del male, chiama subito il 112. Puoi parlare con qualcuno anche adesso al Telefono Amico, 02 2327 2327: risponde una persona vera, che ascolta senza giudicare. Non devi portare questo peso in silenzio.",
+    "Sono ancora qui e ti leggo. Io sono un programma e non posso esserti vicino come una persona: per questo ti chiedo di chiamare ora il 112 se senti di essere in pericolo, oppure il Telefono Amico, 02 2327 2327. Se puoi, scrivi anche a qualcuno di cui ti fidi."];
+  var VICINO="Sono ancora qui, anche se questa chat non può andare avanti ancora a lungo. Se ti va di parlare con una persona vera adesso, il Telefono Amico risponde al 02 2327 2327; se senti di essere in pericolo, chiama il 112.";
+  function sos(){var t=SOS[(stato.sos||0)%SOS.length];stato.sos=(stato.sos||0)+1;return t}
+  function rispondi(t){bolla(t,'assistente');stato.storia.push({chi:'assistente',t:t});salva()}
   try{var s=JSON.parse(sessionStorage.getItem(CHIAVE)||'null'); if(s&&Array.isArray(s.storia)) stato=s;}catch(e){}
   function salva(){try{sessionStorage.setItem(CHIAVE,JSON.stringify(stato))}catch(e){}}
   var occupato=false;
@@ -63,7 +71,7 @@
         var b=document.createElement('button');b.type='button';b.className='qd-chip';b.textContent=q;b.onclick=function(){c.remove();manda(q)};c.appendChild(b)});
       flusso.appendChild(c);
     }
-    if(stato.moduloFatto&&!stato.inviato) modulo();
+    if(stato.moduloFatto&&!stato.inviato&&!stato.disagio) modulo();
     giu();
   }
   function apri(){pan.hidden=false;lancio.hidden=true;stato.aperta=true;salva();if(!flusso.childNodes.length)disegna();setTimeout(function(){testo.focus()},50)}
@@ -75,17 +83,24 @@
 
   function manda(q){
     q=(q||'').trim(); if(!q||occupato) return;
-    if(stato.storia.length>=40){bolla("Per andare avanti è meglio scriverci: ciao@quadra-ia.it",'assistente');return}
+    var rischio=PERICOLO.test(q);
+    if(rischio){stato.disagio=true;var fm=flusso.querySelector('.qd-mod');if(fm)fm.remove()}
+    if(stato.storia.length>=40){
+      if(!stato.disagio){bolla("Per andare avanti è meglio scriverci: ciao@quadra-ia.it",'assistente');return}
+      bolla(q,'visitatore'); stato.storia.push({chi:'visitatore',t:q}); rispondi(rischio?sos():VICINO); return;
+    }
     bolla(q,'visitatore'); stato.storia.push({chi:'visitatore',t:q}); salva();
+    if(rischio){rispondi(sos());return}
     occupato=true; invia.disabled=true;
     var p=bolla('','assistente'); p.classList.add('qd-pensa'); p.innerHTML='<span>•</span><span>•</span><span>•</span>'; giu();
     post('/chat',{storia:stato.storia}).then(function(o){
       p.remove(); bolla(o.risposta,'assistente'); stato.storia.push({chi:'assistente',t:o.risposta});
       var nv=stato.storia.filter(function(m){return m.chi==='visitatore'}).length;
-      if(!stato.moduloFatto&&(o.azione==='contatto'||nv>=7)){stato.moduloFatto=true;modulo()}
+      if(!stato.disagio&&!stato.moduloFatto&&(o.azione==='contatto'||nv>=7)){stato.moduloFatto=true;modulo()}
       salva();
     }).catch(function(e){
       p.remove();
+      if(stato.disagio){rispondi(VICINO);return}
       bolla(e&&e.errore==='troppe'?"In questo momento arrivano troppe domande: riprova tra un minuto.":"Adesso non riesco a rispondere. Riprova tra poco, oppure scrivici a ciao@quadra-ia.it",'assistente');
     }).then(function(){occupato=false;invia.disabled=false});
   }
