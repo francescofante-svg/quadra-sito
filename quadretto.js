@@ -45,9 +45,10 @@
   var stato={storia:[],moduloFatto:false,inviato:false,aperta:false};
   // Quadretto parla solo di lavoro. Due regole fisse, senza IA:
   // 1) chi scrive di farsi del male riceve UNA riga col 112 e la chat si chiude;
-  // 2) dopo 10 messaggi la chat si chiude con un saluto (il modulo resta se c'è un lavoro).
+  // 2) al massimo 20 messaggi, poi un saluto (il modulo resta se c'è un lavoro);
+  // 3) se l'IA capisce che la persona sta solo perdendo tempo, risponde con azione "chiudi" e la chat si chiude prima.
   var PERICOLO=/(ammazz|uccider[mt]i|suicid|farla finita|farmi del male|faccio del male|farmi male|togliermi la vita|non voglio pi[uù] vivere|voglio morire|vorrei morire|meglio morire|buttarmi (gi[uù]|dal|sotto)|impiccar|tagliarmi|autolesion)/i;
-  var MAX_DOMANDE=10;
+  var MAX_DOMANDE=20;
   var FINE_PERICOLO="Su questo non posso aiutarti. Se sei in pericolo, chiama subito il 112.";
   var FINE_LIMITE="Per oggi ci fermiamo qui, grazie della chiacchierata. Se c'è un lavoro su cui possiamo darti una mano, scrivici a ciao@quadra-ia.it.";
   function rispondi(t){bolla(t,'assistente');stato.storia.push({chi:'assistente',t:t});salva()}
@@ -94,6 +95,7 @@
     var p=bolla('','assistente'); p.classList.add('qd-pensa'); p.innerHTML='<span>•</span><span>•</span><span>•</span>'; giu();
     post('/chat',{storia:stato.storia}).then(function(o){
       p.remove(); bolla(o.risposta,'assistente'); stato.storia.push({chi:'assistente',t:o.risposta});
+      if(o.azione==='chiudi'){chiudiChat();salva();return}
       var nv=stato.storia.filter(function(m){return m.chi==='visitatore'}).length;
       if(!stato.moduloFatto&&(o.azione==='contatto'||nv>=7)){stato.moduloFatto=true;modulo()}
       salva();
