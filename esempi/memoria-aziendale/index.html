@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google-site-verification" content="vXCF90HgDBeI-Dem-MF4ru0UU_DVtQzI8Yl6AFrqsEk">
+<link rel="canonical" href="https://quadra-ia.it/esempi/memoria-aziendale/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Memoria aziendale: Renzo, biscotti · Quadra"><meta property="og:description" content="Va in pensione. Quello che sa resta in azienda. Una storia inventata da toccare, per capire come funziona «Memoria aziendale» di Quadra.">
+<meta property="og:url" content="https://quadra-ia.it/esempi/memoria-aziendale/"><meta property="og:image" content="https://quadra-ia.it/copertina.png"><meta name="theme-color" content="#F6F5F3">
+<link rel="alternate" type="text/markdown" title="Riassunto per assistenti IA" href="/llms.txt">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Memoria aziendale: Renzo, biscotti · Quadra</title>
+<meta name="description" content="Va in pensione. Quello che sa resta in azienda. Una storia inventata da toccare, per capire come funziona «Memoria aziendale» di Quadra.">
+<style>
+*{box-sizing:border-box;min-width:0}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0;text-align:left}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}h1:focus{outline:0}
+h1,p{margin:0;font-weight:400}h1{font-weight:300;font-size:clamp(32px,3.5vw,50px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+#app{height:100%;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:38.2fr 61.8fr;transition:grid-template-columns .8s cubic-bezier(.6,0,.2,1)}#app.copertina{grid-template-columns:61.8fr 38.2fr}
+.foto{position:relative;overflow:hidden;background:#17130F}.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s,filter 1.2s}.foto img.su{opacity:1}.spento .foto img{filter:grayscale(1) brightness(.35)}
+#renzo{object-position:42% 50%}
+.testo{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:21px clamp(21px,4vw,55px)}
+.testa,.piede{display:flex;align-items:center;gap:13px;min-height:48px}.testa{font-size:15px;color:var(--mute)}.testa span:first-child{margin-right:auto;color:var(--ink);font-size:17px}
+.dentro{overflow-y:auto;display:grid;align-content:safe center;padding:21px 2px;scrollbar-width:thin}.pag{max-width:640px;display:grid;gap:34px;animation:entra .6s}@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+.sotto{font-size:18px;color:var(--body);max-width:32em;margin-top:13px}
+.voce{font-size:clamp(19px,1.75vw,24px);line-height:1.6;font-weight:300;letter-spacing:-.01em}
+.dove{color:var(--mute);font-size:15px;margin-bottom:8px}
+mark{color:inherit;background:linear-gradient(var(--pesca),var(--pesca)) 0 85%/0 38% no-repeat;transition:background-size .9s .4s}mark.buco{background-image:linear-gradient(var(--crema),var(--crema))}.via mark{background-size:100% 38%}
+.righe{border-top:1px solid var(--line)}.riga{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 21px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}.riga small{font-size:15px;color:var(--mute);grid-column:1}.riga p{grid-column:1}.riga .due{grid-column:2;grid-row:1/3}
+.riga em{font-style:normal;grid-column:1/-1;color:var(--body);animation:entra .5s}
+.bt{border-radius:24px;min-height:48px;padding:0 24px;background:var(--ink);color:var(--bg);text-align:center;white-space:nowrap}.bt.lieve{background:none;border:1px solid var(--line);color:var(--ink);min-height:44px;padding:0 18px}.bt:disabled{opacity:.4;cursor:default}
+.avanza{margin-right:auto;display:flex;align-items:center}.avanza button{width:26px;height:44px;display:grid;place-items:center}.avanza i{width:7px;height:7px;border-radius:4px;background:var(--mute);opacity:.4;transition:.3s}.avanza [aria-current] i{width:20px;background:var(--ink);opacity:1}
+.chat{display:grid;gap:10px}.b{max-width:88%;border-radius:20px;padding:13px 18px;background:var(--card);animation:entra .45s backwards}.b.io{justify-self:end;background:var(--pesca)}.b.lui{background:var(--menta);animation-delay:.35s;display:grid;gap:5px}.b.lui p:first-child{font-size:19px;line-height:1.35}.b small{font-size:14px;color:var(--body)}.b q{color:var(--body)}
+.scelte{display:flex;flex-wrap:wrap;gap:4px 21px}.scelte button{min-height:44px;color:var(--mute);border-bottom:1px solid transparent}.scelte [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+form input:focus-visible{outline:0}.pag:has(form){gap:21px}form{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:5px 5px 5px 20px}form input{flex:1;border:0;background:none;outline:0;font-size:16px;min-height:44px}form:focus-within{border-color:var(--ink)}form .bt{min-height:44px;padding:0 20px}
+@media(max-width:760px){html,body,#app{height:auto;min-height:100%}#app,#app.copertina{display:block}.foto{height:38vh;min-height:240px}.copertina .foto{height:56vh}.testo{display:block;height:auto;padding:0 21px 96px}.testa{min-height:55px}.dentro{overflow:visible;padding:8px 0 21px}.pag{gap:27px}.piede{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:8px 21px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.avanza button{width:19px}.riga:has(.due){grid-template-columns:minmax(0,1fr)}.riga .due{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@font-face{font-family:Geist;font-weight:300;font-display:swap;src:url(/font/geist-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+20AD-20C4}
+@font-face{font-family:Geist;font-weight:400;font-display:swap;src:url(/font/geist-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+20AD-20C4}
+@font-face{font-family:Geist;font-weight:300;font-display:swap;src:url(/font/geist-latin.woff2) format('woff2')}
+@font-face{font-family:Geist;font-weight:400;font-display:swap;src:url(/font/geist-latin.woff2) format('woff2')}
+:root{--bg:#F6F5F3;--card:#fff;--soft:#EFEDEA;--ink:#1F1C1A;--body:#57524D;--mute:#6E6862;--linea:#E6E3DF;--azione:#4F5DB3;--menta:#BFE8DB;--lavanda:#D9CFEE;--pesca:#F6D5C0;--cielo:#C8DCF0;--rosa:#F0CED7;--verde:#287853;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121110;--card:#1B1A18;--soft:#262422;--ink:#F1EEEA;--body:#C8C2BB;--mute:#A09990;--linea:#34312D;--azione:#9AA6F0;--menta:#24483C;--lavanda:#3A3357;--pesca:#5A3C2B;--cielo:#27405A;--rosa:#55323B;--verde:#5DCB98;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121110;--card:#1B1A18;--soft:#262422;--ink:#F1EEEA;--body:#C8C2BB;--mute:#A09990;--linea:#34312D;--azione:#9AA6F0;--menta:#24483C;--lavanda:#3A3357;--pesca:#5A3C2B;--cielo:#27405A;--rosa:#55323B;--verde:#5DCB98;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body.quadra{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;--alto:calc(100vh - 176px)}
+.quadra :focus-visible{outline:2px solid var(--azione);outline-offset:3px}
+.q-top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid var(--linea)}
+.q-w{max-width:1400px;margin:0 auto;padding:0 20px}.q-top .q-w{display:flex;align-items:center;justify-content:space-between;height:62px;gap:20px;max-width:1100px}
+.q-m{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-size:24px;letter-spacing:-.01em}.q-m i{width:26px;height:26px;border-radius:8px;background:radial-gradient(circle at 30% 30%,#BFE8DB,transparent 70%),radial-gradient(circle at 75% 70%,#F6D5C0,transparent 70%),#D9CFEE;transform:rotate(10deg)}
+.q-n{display:flex;gap:6px}.q-n a{text-decoration:none;color:var(--body);font-size:15.5px;padding:8px 14px;border-radius:99px}.q-n a[aria-current]{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--linea)}
+.q-b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:15.5px;line-height:1.2}.q-b.s{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--linea)}.q-top .q-b{min-height:40px;padding:0 17px;font-size:15px}
+.q-pr{background:var(--soft);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:2px 21px;justify-content:center;align-items:center;padding:2px 16px}.q-pr a{color:inherit;padding:8px 0}.q-pr a[aria-current]{color:var(--ink);text-underline-offset:5px}
+.q-cr{display:flex;justify-content:space-between;align-items:center;gap:13px;min-height:51px;font-size:15px;color:var(--mute)}.q-cr a{color:var(--ink);text-decoration:none;padding:12px 0}
+.q-scena{overflow:clip;border-radius:28px;background:var(--card);position:relative;isolation:isolate}
+.q-poi{display:grid;grid-template-columns:62fr 38fr;gap:21px 55px;align-items:center;padding:55px 0;max-width:1060px;margin:0 auto}.q-poi h2{font-weight:300;font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spacing:-.025em;margin:0;text-wrap:balance}.q-poi p{margin:13px 0 0;color:var(--body);max-width:32em}.q-poi div:last-child{display:grid;gap:8px;justify-items:start}
+.q-f{border-top:1px solid var(--linea);color:var(--mute);font-size:14.5px}.q-f .q-w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 21px;padding-top:26px;padding-bottom:26px;max-width:1100px}
+@media(max-width:900px){.q-n{display:none}.q-top .q-w{height:58px}.q-w{padding:0 13px}.q-scena{border-radius:22px}.q-poi{grid-template-columns:1fr;padding:34px 8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+:root{}@media(min-width:700px){:root{}}
+.q-scena{--line:var(--linea);--crema:var(--cielo)}#app{height:var(--alto);min-height:600px;background:var(--card)}.testa{display:none}.testo{grid-template-rows:minmax(0,1fr) auto}.b{background:var(--soft)}h1{letter-spacing:-.025em}#renzo{object-position:50% 30%}
+@media(max-width:760px){#app,#app.copertina{height:auto;min-height:0}.foto{height:280px}.copertina .foto{height:360px}.testo{padding:0 18px 13px}.dentro{padding:26px 0}.piede{position:sticky;background:var(--card);margin:0 -18px;padding:8px 18px}}:root{--sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;--focus:var(--azione);--su-azione:var(--bg)}body.quadra{--alto:calc(100vh - 136px)}body.quadra::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}.q-top{top:env(safe-area-inset-top,0px)}.q-w{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.q-dx{display:flex;align-items:center;gap:8px}.q-am{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--linea);background:var(--card);color:var(--ink);cursor:pointer;position:relative;padding:0}.q-am i{position:absolute;left:12px;width:16px;height:1.6px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}.q-am i:nth-child(1){top:15px}.q-am i:nth-child(2){top:20px}.q-am i:nth-child(3){top:25px}.q-am[aria-expanded=true] i:nth-child(1){transform:translateY(5px) rotate(45deg)}.q-am[aria-expanded=true] i:nth-child(2){opacity:0}.q-am[aria-expanded=true] i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}.q-menu{display:none}
+.q-pl{display:inline-flex;gap:18px;flex-wrap:wrap}.q-pl a,.q-pl button{color:inherit;font:inherit;background:none;border:0;padding:12px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.q-f .q-w{align-items:center;padding-top:14px;padding-bottom:14px}.q-inv{color:var(--mute)!important;font-size:14.5px}
+.qd-l{transition:opacity .3s,visibility .3s}.q-dentro .qd-l{opacity:0;visibility:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:400 15.5px/1 var(--sans);cursor:pointer;border:1px solid transparent}.btn-sec{background:var(--card);color:var(--ink);border-color:var(--linea)}
+@media(max-width:900px){.q-w{padding-left:13px;padding-right:13px}.q-am{display:block}.q-menu{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--linea);box-shadow:0 24px 40px -30px #0006;padding:8px 16px 18px}.q-menu.aperto{display:grid}.q-menu a{display:flex;justify-content:space-between;text-decoration:none;color:var(--ink);font-size:20px;font-weight:300;padding:14px 6px;border-bottom:1px solid var(--linea)}.q-menu a:last-child{border-bottom:0}.q-menu a::after{content:"→";color:var(--mute);font-size:16px}.q-menu [aria-current]{color:var(--azione)}.q-menu [aria-current]::after{content:"•";color:var(--azione)}}
+.consenso{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--linea);border-radius:20px;padding:20px 22px;box-shadow:0 10px 40px rgba(0,0,0,.12);font:400 15px/1.5 var(--sans)}
+.consenso[hidden]{display:none}
+.consenso p{margin:0 28px 14px 0;color:var(--body)}
+.consenso p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.consenso .scelte-c{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.consenso .btn{width:100%}
+.consenso .chiudi{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;background:none;color:var(--mute);font:300 26px/1 var(--sans);cursor:pointer;border-radius:50%}
+.consenso .chiudi:focus-visible,.consenso .btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}</style></head><body class="quadra"><div class="q-top" role="banner"><div class="q-w"><a class="q-m" href="/"><i></i>Quadra</a><nav class="q-n" aria-label="Pagine"><a href="/servizi/">Servizi</a><a href="/aziende/">Aziende</a><a href="/esempi/" aria-current="page">Esempi</a><a href="/come-lavoriamo/">Come lavoriamo</a><a href="/contatti/">Contatti</a></nav><div class="q-dx"><a class="q-b" href="/contatti/">Scrivici</a><button class="q-am" type="button" aria-expanded="false" aria-controls="q-menu" aria-label="Apri il menu"><i></i><i></i><i></i></button></div></div><nav class="q-menu" id="q-menu" aria-label="Menu"><a href="/">Inizio</a><a href="/servizi/">Servizi</a><a href="/aziende/">Aziende</a><a href="/esempi/" aria-current="page">Esempi</a><a href="/come-lavoriamo/">Come lavoriamo</a><a href="/contatti/">Contatti</a></nav></div><div class="q-w"><div class="q-cr"><a href="/esempi/">‹ Tutti gli esempi</a><span>Memoria aziendale</span></div><div class="q-scena">
+<div id="app" class="copertina"><div class="foto"><img id="renzo" class="su" src="/esempi/foto/renzo-1200.webp" srcset="/esempi/foto/renzo-1200.webp 1200w, /esempi/foto/renzo-2880.webp 2880w" sizes="(max-width:760px) 100vw, 62vw" alt="Un fornaio con il grembiule bianco nel suo laboratorio"><img id="forno" src="/esempi/foto/forno-1200.webp" srcset="/esempi/foto/forno-1200.webp 1200w, /esempi/foto/forno-2880.webp 2880w" sizes="(max-width:760px) 100vw, 62vw" alt="Una teglia di biscotti nel forno"><img id="impasto" src="/esempi/foto/impasto-1200.webp" srcset="/esempi/foto/impasto-1200.webp 1200w, /esempi/foto/impasto-2880.webp 2880w" sizes="(max-width:760px) 100vw, 62vw" alt="Mani che lavorano l'impasto"><img id="scatole" src="/esempi/foto/scatole-1200.webp" srcset="/esempi/foto/scatole-1200.webp 1200w, /esempi/foto/scatole-2880.webp 2880w" sizes="(max-width:760px) 100vw, 62vw" alt="Biscotti pronti in scatola"></div>
+<div class="testo"><div class="testa"><span>Quadra</span><span>Storia inventata</span></div><main class="dentro" id="dentro"></main><div class="piede"><div class="avanza" id="punti"></div><button class="bt lieve" id="indietro">Indietro</button><button class="bt" id="avanti">Avanti</button></div></div></div>
+</div><div class="q-poi"><div><h2>Quello che sa una persona resta a chi viene dopo.</h2><p>Si raccoglie a voce, mentre quella persona è ancora lì.</p><p class="q-inv">Storia inventata, foto di archivio.</p></div><div><a class="q-b" href="/contatti/">Chiedi il primo incontro</a><a class="q-b s" href="/esempi/primo-incontro/">Prossimo: Primo incontro</a></div></div></div><div class="q-f" role="contentinfo"><div class="q-w"><span>Quadra · Veneto e Lombardia</span><span class="q-pl"><a href="/privacy/">Privacy e cookie</a><button type="button" class="pref-cookie">Preferenze cookie</button></span><span>Fa quadrare le cose.</span></div></div><script>
+const piatto = s => String(s ?? '').toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim();
+const RACCONTI = [
+  { id: 'r1', nome: 'Al forno', data: '14 gennaio', codici: ['f1', 'f2'], testo: "Allora, il forno due. Lui a sinistra scalda di più, ha sempre fatto così. Se i frollini escono scuri sotto la gente alza la griglia, ma è sbagliato. Devi girare la teglia a metà cottura, dopo sette minuti. E il lunedì accendilo mezz'ora prima, che è stato freddo tutto il fine settimana." },
+  { id: 'r2', nome: "All'impasto", data: '15 gennaio', codici: ['i1', 'i2'], testo: "Quando piove la farina tira acqua da sola, e l'impasto viene molle. Io ci metto un po' meno latte, si vede a occhio. Se è già molle non aggiungere farina, che poi vengono duri. Mettilo in frigo venti minuti e torna come prima." },
+  { id: 'r3', nome: 'Al telefono', data: '18 gennaio', codici: ['t1', 't2'], testo: "Il signor Dal Pozzo, quello degli alberghi, ordina sempre il venerdì tardi. Digli di sì, ma chiedigli subito quante scatole vuole senza noci. Una volta non l'ho chiesto e ne abbiamo rifatte quaranta. Poi c'è la pasticceria Miotto, che i biscotti li vuole più chiari degli altri, due minuti in meno di forno." },
+  { id: 'r4', nome: 'Alle scatole', data: '19 gennaio', codici: ['c1', 'c2'], testo: 'Se la confezionatrice si ferma con la luce arancione, nove volte su dieci è il rotolo messo storto. Prima spegni dal pulsante rosso, sempre. Poi apri, raddrizzi il rotolo e riparti. Se invece la luce è rossa non toccare niente, lì chiami Stefano.' }
+];
+
+const RISPOSTE = {
+  i1: "Mah, saranno tre etti in meno ogni dieci chili di farina.",
+  t2: "I frollini fanno quattordici minuti a 170 gradi. Per Miotto dodici, e basta.",
+  c2: "Stefano della Tecnopack. Il numero è scritto dentro lo sportello."
+};
+
+const SCHEDE = {
+  f1: { luogo: 'forno', titolo: 'Gira la teglia a metà cottura, dopo sette minuti.', no: 'Non alzare la griglia.', voce: 'Se i frollini escono scuri sotto la gente alza la griglia, ma è sbagliato. Devi girare la teglia a metà cottura, dopo sette minuti.', breve: 'Teglia', data: '14 gennaio' },
+  f2: { luogo: 'forno', titolo: "Il lunedì accendi il forno due mezz'ora prima.", voce: "il lunedì accendilo mezz'ora prima, che è stato freddo tutto il fine settimana", breve: 'Lunedì', data: '14 gennaio' },
+  i1: { luogo: 'impasto', titolo: 'Se piove, tre etti di latte in meno ogni dieci chili di farina.', voce: "Quando piove la farina tira acqua da sola", breve: 'Pioggia', data: '15 e 21 gennaio' },
+  i2: { luogo: 'impasto', titolo: "Se l'impasto è già molle, mettilo in frigo venti minuti.", no: 'Non aggiungere farina.', voce: 'Se è già molle non aggiungere farina, che poi vengono duri.', breve: 'Molle', data: '15 gennaio' },
+  t1: { luogo: 'telefono', titolo: 'Al signor Dal Pozzo di\' di sì, e chiedi subito quante scatole vuole senza noci.', voce: "Una volta non l'ho chiesto e ne abbiamo rifatte quaranta.", breve: 'Dal Pozzo', data: '18 gennaio' },
+  t2: { luogo: 'forno', titolo: 'Per Miotto dodici minuti a 170 gradi, invece di quattordici.', voce: 'i biscotti li vuole più chiari degli altri', breve: 'Miotto', data: '18 e 21 gennaio' },
+  c1: { luogo: 'scatole', titolo: 'Spegni dal pulsante rosso, apri, raddrizza il rotolo e riparti.', voce: 'nove volte su dieci è il rotolo messo storto. Prima spegni dal pulsante rosso, sempre.', breve: 'Arancione', data: '19 gennaio' },
+  c2: { luogo: 'scatole', titolo: 'Con la luce rossa chiama Stefano della Tecnopack. Il numero è dentro lo sportello.', no: 'Non toccare niente.', voce: 'Se invece la luce è rossa non toccare niente, lì chiami Stefano.', breve: 'Rossa', data: '19 e 21 gennaio' }
+};
+const DOMANDE = [
+  { id: 'd1', nome: 'Frollini scuri', testo: 'I frollini escono bruciati sotto, alzo la griglia?' },
+  { id: 'd2', nome: 'Piove', testo: "Piove e l'impasto si attacca dappertutto, aggiungo farina?" },
+  { id: 'd3', nome: 'Macchina ferma', testo: "La confezionatrice si è fermata, c'è la luce arancione" },
+  { id: 'd4', nome: 'Un ordine', testo: 'Ha chiamato Dal Pozzo, vuole 60 scatole per lunedì' },
+  { id: 'd5', nome: 'Il burro', testo: 'Il burro è scaduto ieri, lo posso usare?' }
+];
+
+
+
+function schedeDa(r, lettura) {
+  const t = piatto(r.testo);
+  return (Array.isArray(lettura) ? lettura : []).filter(s => piatto(s.frase) && t.includes(piatto(s.frase))).map((s, i) => ({
+    id: r.codici[i], quando: s.quando, fai: s.fai, non: s.non_fare && !/dimentic|scord/i.test(s.non_fare) ? s.non_fare : null, frase: s.frase, manca: s.manca || null
+  }));
+}
+
+function rispondi(testo, l) {
+  if (/\b(gas|fumo|incendio|fuoco|scossa|ferit[oa]|tagliat[oa]|ustion\w*|svenut[oa]|sangue)\b/i.test(testo)) return { tipo: 'pericolo', schede: [] };
+  const s = [...new Set(Array.isArray(l?.schede) ? l.schede : [])].filter(k => Object.hasOwn(SCHEDE, k)).slice(0, 2);
+  if (!s.length) return { tipo: 'nonso', schede: [] };
+  return { tipo: l.risponde === true ? 'ok' : 'scegli', schede: s };
+}
+if (typeof module !== 'undefined') module.exports = { RACCONTI, DOMANDE, SCHEDE, ISTR_CHIEDE, schedeDa, rispondi };
+</script><script>
+const LETTURE = {"racconta": {"r1": [{"luogo": "forno", "quando": "Nel forno due i frollini escono scuri sotto", "fai": "Gira la teglia a metà cottura, dopo sette minuti.", "non_fare": "Non alzare la griglia.", "perche": "Il forno due a sinistra scalda di più, ha sempre fatto così.", "frase": "Se i frollini escono scuri sotto la gente alza la griglia, ma è sbagliato. Devi girare la teglia a metà cottura, dopo sette minuti.", "manca": null}, {"luogo": "forno", "quando": "Il lunedì, prima di iniziare a cuocere", "fai": "Accendi il forno due mezz'ora prima del solito.", "non_fare": null, "perche": "È stato freddo tutto il fine settimana.", "frase": "il lunedì accendilo mezz'ora prima, che è stato freddo tutto il fine settimana", "manca": null}], "r2": [{"luogo": "impasto", "quando": "Quando piove e la farina prende acqua, l'impasto viene molle", "fai": "Metti un po' meno latte, regolandoti a occhio", "non_fare": null, "perche": "La farina quando piove tira acqua da sola", "frase": "Quando piove la farina tira acqua da sola, e l'impasto viene molle. Io ci metto un po' meno latte, si vede a occhio.", "manca": "Di quanto latte ne metti in meno, più o meno (un po' meno quanto)?"}, {"luogo": "impasto", "quando": "Quando l'impasto è già molle", "fai": "Mettilo in frigo venti minuti, poi torna come prima", "non_fare": "Non aggiungere farina", "perche": "Con più farina i biscotti vengono duri", "frase": "Se è già molle non aggiungere farina, che poi vengono duri. Mettilo in frigo venti minuti e torna come prima.", "manca": null}], "r3": [{"luogo": "telefono", "quando": "Il signor Dal Pozzo, quello degli alberghi, ordina il venerdì tardi", "fai": "Digli di sì e chiedigli subito quante scatole vuole senza noci", "non_fare": "Non dimenticare di chiedergli le scatole senza noci", "perche": "Una volta Renzo non l'ha chiesto e ne hanno rifatte quaranta", "frase": "Digli di sì, ma chiedigli subito quante scatole vuole senza noci.", "manca": null}, {"luogo": "forno", "quando": "Biscotti per la pasticceria Miotto", "fai": "Cuoci i biscotti due minuti in meno degli altri", "non_fare": null, "perche": "La pasticceria Miotto li vuole più chiari degli altri", "frase": "i biscotti li vuole più chiari degli altri, due minuti in meno di forno", "manca": "Quanti minuti di forno hanno di solito i biscotti, e a che temperatura, così so da quale tempo togliere i due minuti?"}], "r4": [{"luogo": "confezione", "quando": "La confezionatrice si ferma con la luce arancione", "fai": "Spegni dal pulsante rosso, apri, raddrizza il rotolo e riparti.", "non_fare": null, "perche": "Nove volte su dieci il rotolo è messo storto.", "frase": "Prima spegni dal pulsante rosso, sempre. Poi apri, raddrizzi il rotolo e riparti.", "manca": null}, {"luogo": "confezione", "quando": "La confezionatrice ha la luce rossa", "fai": "Chiama Stefano.", "non_fare": "Non toccare niente.", "perche": null, "frase": "Se invece la luce è rossa non toccare niente, lì chiami Stefano.", "manca": "Qual è il numero di telefono di Stefano?"}]}, "chiede": {"d1": {"schede": ["f1"], "risponde": true}, "d2": {"schede": ["i1", "i2"], "risponde": true}, "d3": {"schede": ["c1"], "risponde": true}, "d4": {"schede": ["t1"], "risponde": true}, "d5": {"schede": [], "risponde": false}}};
+</script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),Su=s=>String(s).replace(/^./,c=>c.toUpperCase()),Pt=s=>Su(s).replace(/([^.?!])$/,'$1.');
+const TUTTE=RACCONTI.flatMap(r=>schedeDa(r,LETTURE.racconta[r.id]).map(s=>({...s,r:r.id}))),BUCHI=TUTTE.filter(s=>s.manca);
+const FOTO=['renzo','forno','impasto','renzo','scatole','renzo','forno','renzo'],NOMI=['Inizio',...RACCONTI.map(r=>r.nome),'Le domande','Senza Renzo','E se no'];
+
+const CORTE={i1:'Un po\' meno latte, ma quanto?',t2:'Due minuti in meno rispetto a quanti?',c2:'Stefano chi? E come lo chiamo?'};
+let st={p:0,risp:{},d:'d1',tua:'',letta:null},sample=null,occ=false,err='';
+function segna(t,ss){const z=ss.map(s=>[piatto(t).indexOf(piatto(s.frase)),piatto(s.frase).length,s.manca?'buco':'']).filter(a=>a[0]>=0).sort((a,b)=>a[0]-b[0]);let o='',p=0;z.forEach(([a,n,c])=>{if(a<p)return;o+=esc(t.slice(p,a))+`<mark class="${c}">`+esc(t.slice(a,a+n))+'</mark>';p=a+n});return o+esc(t.slice(p))}
+const testa=(h,s='')=>`<div><h1 tabindex="-1">${h}</h1>${s?`<p class="sotto">${s}</p>`:''}</div>`;
+function racconto(i){const r=RACCONTI[i],ss=TUTTE.filter(s=>s.r===r.id);
+ return `<div><p class="dove">Renzo racconta, ${r.nome.toLowerCase()}</p><p class="voce">«${segna(r.testo,ss)}»</p></div><div><p class="dove">Da oggi resta scritto</p><div class="righe">${ss.map(s=>`<div class="riga"><small>${esc(Su(s.quando))}</small><p>${esc(Pt(s.fai))}${s.non?' '+esc(Pt(s.non)):''}</p></div>`).join('')}</div></div>`}
+function domande(){return testa('Lui salta dei pezzi. Glieli chiediamo adesso.','Per Renzo sono cose ovvie. Il programma si accorge di quello che manca, mentre lui è ancora qui.')+`<div class="righe">${BUCHI.map(s=>`<div class="riga"><p>${esc(CORTE[s.id])}</p>${st.risp[s.id]?`<em>«${esc(RISPOSTE[s.id])}»</em>`:`<small>${esc(Pt(s.quando))}</small><div class="due"><button class="bt lieve" id="q-${s.id}" data-q="${s.id}">Chiedi a Renzo</button></div>`}</div>`).join('')}</div>`}
+function risposta(){const mia=st.d==='tua',t=mia?st.tua:DOMANDE.find(x=>x.id===st.d).testo,l=mia?st.letta:LETTURE.chiede[st.d];if(!t)return '';
+ let o=`<div class="b io">${esc(t)}</div>`;if(!l)return o+(occ?'<div class="b">Cerco fra le cose di Renzo</div>':'');
+ const e=rispondi(t,l);
+ if(e.tipo==='pericolo')return o+'<div class="b lui"><p>Allontanati e avvisa subito la titolare, o chiama il 112.</p><small>Quando c\'è un pericolo la memoria non dà consigli.</small></div>';
+ if(e.tipo==='nonso')return o+'<div class="b lui"><p>Renzo di questo non ha mai parlato.</p><small>Non tiro a indovinare. Passo la domanda alla titolare, e la sua risposta resta scritta per la prossima volta.</small></div>';
+ if(e.tipo==='scegli')o+='<div class="b">Dipende. Guarda quale dei due è il tuo caso.</div>';
+ return o+e.schede.map(k=>{const s=SCHEDE[k];return `<div class="b lui"><p>${esc(s.titolo)}${s.no?' '+esc(s.no):''}</p><q>${esc(Su(s.voce))}</q><small>Renzo, ${s.data}</small></div>`}).join('')}
+const lunedi=()=>testa('Lunedì, ore 6:10. Samir è da solo.','Renzo è in pensione da una settimana. Samir scrive dal telefono.')+`<div class="chat" id="chat" aria-live="polite">${risposta()}</div><div><div class="scelte">${DOMANDE.map(x=>`<button id="b-${x.id}" data-d="${x.id}" aria-pressed="${x.id===st.d}">${x.nome}</button>`).join('')}</div>${sample?`<form id="modulo"><input id="tua" aria-label="Fai una domanda a Renzo" placeholder="Fai tu una domanda" value="${esc(st.tua)}" maxlength="400" autocomplete="off"><button class="bt" id="invia" ${occ?'disabled':''}>Chiedi</button></form>`:''}<p class="dove" role="status">${esc(err)}</p></div>`;
+const PAG=[()=>testa('Renzo va in pensione.','Quarantasei anni in un biscottificio, e niente di scritto. Quello che sa può andarsene con lui, oppure restare.'),
+ ...RACCONTI.map((r,i)=>()=>racconto(i)),domande,lunedi,
+ ()=>testa('E se nessuno lo avesse fatto parlare?')+`<div class="chat"><div class="b io">${esc(DOMANDE[0].testo)}</div></div><p class="sotto" style="margin:0">Nessuna risposta. Lo sapeva Renzo.</p>`+`<p class="voce">Nella tua azienda, chi è Renzo?</p>`];
+function disegna(nuova){const p=st.p;$('app').className=(p===0||p===7?'copertina':'')+(p===7?' spento':'');document.querySelectorAll('.foto img').forEach(i=>i.classList.toggle('su',i.id===FOTO[p]));
+ const el=document.createElement('div');el.className='pag';el.innerHTML=PAG[p]();if(!nuova)el.style.animation='none';$('dentro').replaceChildren(el);if(nuova){$('dentro').scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('via')))}else el.classList.add('via');
+ $('punti').innerHTML=NOMI.map((n,i)=>`<button id="v-${i}" data-v="${i}" aria-label="${esc(n)}" title="${esc(n)}" ${i===p?'aria-current="step"':''}><i></i></button>`).join('');
+ $('indietro').hidden=p===0;$('avanti').textContent=p===0?'Comincia':p===7?'Ricomincia':'Avanti'}
+function vai(p){st.p=(p+8)%8;if(p===8)st.risp={};err='';disegna(true);if(innerWidth<761)scrollTo(0,0)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='avanti')vai(st.p+1);else if(b.id==='indietro')vai(st.p-1);else if(d.v){vai(+d.v);$('v-'+d.v).focus()}else if(d.q){st.risp[d.q]=true;disegna();(document.querySelector('[data-q]')||$('avanti')).focus({preventScroll:true})}else if(d.d){st.d=d.d;err='';disegna();$('b-'+d.d).focus({preventScroll:true})}});
+document.addEventListener('keydown',ev=>{if(ev.target.tagName==='INPUT')return;if(ev.key==='ArrowRight'&&st.p<7)vai(st.p+1);if(ev.key==='ArrowLeft'&&st.p>0)vai(st.p-1)});
+document.addEventListener('submit',async ev=>{ev.preventDefault();const t=$('tua').value.trim();if(!t||occ||!sample)return;st.tua=t;st.d='tua';st.letta=null;occ=true;err='';disegna();
+ try{st.letta=(await sample.json(ISTR_CHIEDE+'\n\nTESTO:\n<<<\n'+t+'\n>>>',{modelTier:'default'}))||{schede:[]}}catch(x){err=x?.code==='rate_limited'?'Troppe domande di fila. Riprova fra un minuto.':'Non sono riuscito a cercare. Riprova.'}
+ occ=false;if(st.p===6){disegna();$('tua').focus({preventScroll:true})}});
+disegna(true);
+}</script><script>(function(){var b=document.querySelector('.q-am'),m=document.getElementById('q-menu');function s(on){b.setAttribute('aria-expanded',on);b.setAttribute('aria-label',on?'Chiudi il menu':'Apri il menu');m.classList.toggle('aperto',on)}b.addEventListener('click',function(){s(b.getAttribute('aria-expanded')!=='true')});document.addEventListener('keydown',function(e){if(e.key==='Escape')s(false)});document.addEventListener('click',function(e){if(!e.target.closest('.q-top'))s(false)});matchMedia('(min-width:901px)').addEventListener('change',function(){s(false)})})();
+(function(){var s=document.querySelector('.q-scena'),f=document.querySelector('.q-poi');if(!s||!f||!window.IntersectionObserver)return;document.body.classList.add('q-dentro');new IntersectionObserver(function(e){document.body.classList.toggle('q-dentro',!e[0].isIntersecting&&e[0].boundingClientRect.top>0)}).observe(f)})()</script>
+<div class="consenso" id="consenso" role="dialog" aria-label="Cookie" hidden>
+<button type="button" class="chiudi" data-c="no" aria-label="Chiudi e rifiuta">×</button>
+<p>Usiamo Google Analytics, con statistiche e profilazione, solo se accetti. Ci aiuta a capire come viene usato il sito. <a href="/privacy/">Privacy e cookie</a></p>
+<div class="scelte-c"><button type="button" class="btn btn-sec" data-c="no">Rifiuta</button><button type="button" class="btn btn-sec" data-c="si">Accetta</button></div>
+</div>
+<script>
+(function(){
+  var ID="G-34RVPRPD9N", K='quadra-consenso', SEI_MESI=182*24*3600*1000;
+  var b=document.getElementById('consenso');
+  function leggi(){ try{ var v=JSON.parse(localStorage.getItem(K)||'null'); if(v && (Date.now()-v.t)<SEI_MESI) return v.s; }catch(e){} return null; }
+  function salva(x){ try{ localStorage.setItem(K, JSON.stringify({s:x,t:Date.now()})); }catch(e){} }
+  var caricato=false;
+  function avvia(){
+    if(caricato) return; caricato=true;
+    window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments);};
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+    gtag('js',new Date()); gtag('config',ID);
+    var sc=document.createElement('script'); sc.async=true; sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ID); document.head.appendChild(sc);
+  }
+  function togli(){
+    if(window.gtag) gtag('consent','update',{analytics_storage:'denied'});
+    document.cookie.split(';').forEach(function(c){ var n=c.split('=')[0].trim(); if(n.indexOf('_ga')===0){ ['', '.quadra-ia.it', 'quadra-ia.it'].forEach(function(d){ document.cookie=n+'=; Max-Age=0; path=/'+(d?'; domain='+d:''); }); } });
+  }
+  function scegli(x){ salva(x); b.hidden=true; if(x==='si') avvia(); else { togli(); if(caricato) location.reload(); } }
+  b.addEventListener('click',function(ev){ var t=ev.target.closest('[data-c]'); if(t) scegli(t.dataset.c); });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape' && !b.hidden) scegli('no'); });
+  document.querySelectorAll('.pref-cookie').forEach(function(x){ x.addEventListener('click',function(){ b.hidden=false; b.querySelector('[data-c="si"]').focus(); }); });
+  var s=leggi(); if(s==='si') avvia(); else if(s===null) b.hidden=false;
+})();
+</script>
+<script>if(window.matchMedia&&matchMedia("(min-width:901px)").matches){document.querySelectorAll("details.es-apri").forEach(function(d){d.open=true})}</script>
+<script>document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("summary");if(s&&e.detail>0)s.blur()});</script>
+<script src="/quadretto.js" defer></script>
+</body>
+</html>

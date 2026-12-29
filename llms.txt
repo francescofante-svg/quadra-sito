@@ -21,7 +21,16 @@ Importi non soggetti a IVA.
 - Farsi trovare dagli assistenti IA: 290 € poi da 690 €. Sempre più persone chiedono a ChatGPT invece che a Google. Facciamo in modo che consigli voi. Per attività che vivono di clienti nuovi.
 
 ## Esempi
-Cinque esempi dimostrativi, con nomi inventati: l'IA si ferma su una richiesta di sconto e chiede al titolare; prepara una risposta e aspetta l'approvazione; passa un reclamo al titolare senza rispondere; un sito rifatto in tre stili, provato su telefono e computer; il cliente vede l'anteprima del sito e chiede le correzioni prima della pubblicazione.
+Nove storie dimostrative, con nomi inventati, una per ogni servizio. Si aprono e si provano nella pagina.
+- [Primo incontro: Elena, fioraia](https://quadra-ia.it/esempi/primo-incontro/): Lei racconta la settimana. La pagina si scrive da sola.
+- [Assistente su misura: Chiara, fotografa](https://quadra-ia.it/esempi/assistente/): Lei lavora. Le risposte sono già pronte.
+- [Automazioni: Una scuola di danza](https://quadra-ia.it/esempi/automazioni/): Centoquaranta iscrizioni, e nessuno ricopia niente.
+- [Sito vetrina: Nora, ceramista](https://quadra-ia.it/esempi/sito-vetrina/): Il suo sito, prima e dopo. Si trascina con il dito.
+- [App su misura: Bea, toelettatura](https://quadra-ia.it/esempi/app-su-misura/): Un barboncino vuole due ore. L'agenda adesso lo sa.
+- [Custode degli agenti IA: Il chatbot di un albergo](https://quadra-ia.it/esempi/custode-agenti-ia/): Sessanta domande, per sapere cosa dice ai clienti.
+- [Custode della qualità: Una tipografia](https://quadra-ia.it/esempi/custode-qualita/): Lo dice a voce. La scheda è già scritta.
+- [Farsi trovare dagli assistenti IA: Ivan, biciclette](https://quadra-ia.it/esempi/farsi-trovare/): Quando qualcuno chiede all'IA, può uscire il tuo nome.
+- [Memoria aziendale: Renzo, biscotti](https://quadra-ia.it/esempi/memoria-aziendale/): Va in pensione. Quello che sa resta in azienda.
 
 ## Pagina gratuita
 Il primo lavoro da togliere alla tua attività (https://quadra-ia.it/primo-lavoro/): tre domande per capire da quale lavoro ripetitivo partire, quante giornate all'anno pesa e cosa provare subito. Il risultato si vede senza lasciare la mail.
