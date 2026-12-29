@@ -26,7 +26,7 @@ Nove storie dimostrative, con nomi inventati, una per ogni servizio. Si aprono e
 - [Assistente su misura: Chiara, fotografa](https://quadra-ia.it/esempi/assistente/): Lei lavora. Le risposte sono già pronte.
 - [Automazioni: Una scuola di danza](https://quadra-ia.it/esempi/automazioni/): Centoquaranta iscrizioni, e nessuno ricopia niente.
 - [Sito vetrina: Nora, ceramista](https://quadra-ia.it/esempi/sito-vetrina/): Il suo sito, prima e dopo. Si trascina con il dito.
-- [App su misura: Bea, toelettatura](https://quadra-ia.it/esempi/app-su-misura/): Un barboncino vuole due ore. L'agenda adesso lo sa.
+- [App su misura: Bea, toelettatura](https://quadra-ia.it/esempi/app-su-misura/): Uno Yorkshire vuole due ore. L'agenda adesso lo sa.
 - [Custode degli agenti IA: Il chatbot di un albergo](https://quadra-ia.it/esempi/custode-agenti-ia/): Sessanta domande, per sapere cosa dice ai clienti.
 - [Custode della qualità: Una tipografia](https://quadra-ia.it/esempi/custode-qualita/): Lo dice a voce. La scheda è già scritta.
 - [Farsi trovare dagli assistenti IA: Ivan, biciclette](https://quadra-ia.it/esempi/farsi-trovare/): Quando qualcuno chiede all'IA, può uscire il tuo nome.
