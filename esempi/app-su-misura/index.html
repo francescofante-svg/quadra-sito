@@ -7,12 +7,12 @@
 <link rel="canonical" href="https://quadra-ia.it/esempi/app-su-misura/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
-<meta property="og:title" content="App su misura: Bea, toelettatura · Quadra"><meta property="og:description" content="Un barboncino vuole due ore. L&#x27;agenda adesso lo sa. Una storia inventata da toccare, per capire come funziona «App su misura» di Quadra.">
+<meta property="og:title" content="App su misura: Bea, toelettatura · Quadra"><meta property="og:description" content="Uno Yorkshire vuole due ore. L&#x27;agenda adesso lo sa. Una storia inventata da toccare, per capire come funziona «App su misura» di Quadra.">
 <meta property="og:url" content="https://quadra-ia.it/esempi/app-su-misura/"><meta property="og:image" content="https://quadra-ia.it/copertina.png"><meta name="theme-color" content="#F6F5F3">
 <link rel="alternate" type="text/markdown" title="Riassunto per assistenti IA" href="/llms.txt">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>App su misura: Bea, toelettatura · Quadra</title>
-<meta name="description" content="Un barboncino vuole due ore. L&#x27;agenda adesso lo sa. Una storia inventata da toccare, per capire come funziona «App su misura» di Quadra.">
+<meta name="description" content="Uno Yorkshire vuole due ore. L&#x27;agenda adesso lo sa. Una storia inventata da toccare, per capire come funziona «App su misura» di Quadra.">
 <style>
 *{box-sizing:border-box;min-width:0}h1,h2,p{margin:0;font-weight:400}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 main{min-height:100vh;padding:26px 4vw 34px;display:grid;grid-template-rows:auto 1fr;gap:21px}
@@ -89,7 +89,7 @@ e.onpointerdown=v=>{y0=v.clientY;t=st.t;e.setPointerCapture(v.pointerId);e.style
 e.onkeydown=v=>{const s=v.key==='ArrowDown'?10:v.key==='ArrowUp'?-10:0;if(!s)return;v.preventDefault();let n=st.t+s;while(n>=I&&n+c.d<=E&&!libero(n,c.d))n+=s;metti(n)}}
 const tutto=()=>{tel();agenda()};let ro=0;addEventListener('resize',()=>{clearTimeout(ro);ro=setTimeout(agenda,150)});tutto();
 }</script><script>(function(){var b=document.querySelector('.q-am'),m=document.getElementById('q-menu');function s(on){b.setAttribute('aria-expanded',on);b.setAttribute('aria-label',on?'Chiudi il menu':'Apri il menu');m.classList.toggle('aperto',on)}b.addEventListener('click',function(){s(b.getAttribute('aria-expanded')!=='true')});document.addEventListener('keydown',function(e){if(e.key==='Escape')s(false)});document.addEventListener('click',function(e){if(!e.target.closest('.q-top'))s(false)});matchMedia('(min-width:901px)').addEventListener('change',function(){s(false)})})();
-(function(){var s=document.querySelector('.q-scena'),f=document.querySelector('.q-poi');if(!s||!f||!window.IntersectionObserver)return;document.body.classList.add('q-dentro');new IntersectionObserver(function(e){document.body.classList.toggle('q-dentro',!e[0].isIntersecting&&e[0].boundingClientRect.top>0)}).observe(f)})()</script>
+(function(){var s=document.querySelector('.q-scena'),f=document.querySelector('.q-poi');if(!s||!f||!window.IntersectionObserver)return;document.body.classList.add('q-dentro');new IntersectionObserver(function(e){document.body.classList.toggle('q-dentro',!e[0].isIntersecting&&e[0].boundingClientRect.top>0)},{rootMargin:'0px 0px -120px 0px'}).observe(f)})()</script>
 <div class="consenso" id="consenso" role="dialog" aria-label="Cookie" hidden>
 <button type="button" class="chiudi" data-c="no" aria-label="Chiudi e rifiuta">×</button>
 <p>Usiamo Google Analytics, con statistiche e profilazione, solo se accetti. Ci aiuta a capire come viene usato il sito. <a href="/privacy/">Privacy e cookie</a></p>
