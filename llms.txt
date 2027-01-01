@@ -41,6 +41,7 @@ Il primo lavoro da togliere alla tua attività (https://quadra-ia.it/primo-lavor
 - [Quanto costa far rispondere l'IA alle mail dei clienti?](https://quadra-ia.it/quanto-costa-ia-mail/): Da noi 900 € per costruirla e 149 € al mese. In tre guide italiane del 2026, un assistente semplice va da 500 a 5.000 € all'inizio e da 80 a 400 € al mese.
 - [Posso mettere i dati dei clienti in ChatGPT?](https://quadra-ia.it/dati-clienti-chatgpt/): Con un account personale, meglio di no. Togli prima nomi e recapiti, oppure usa la versione per aziende, quella con un contratto sui dati.
 - [Come mi faccio consigliare da ChatGPT?](https://quadra-ia.it/farsi-consigliare-da-chatgpt/): Fatti trovare con informazioni chiare, uguali ovunque e aggiornate. Il posto non te lo può garantire nessuno, e la pubblicità non cambia le risposte.
+- [Chi fa assistenti IA per piccole attività a Padova?](https://quadra-ia.it/assistente-ia-padova/): Ci siamo noi di Quadra, e non siamo gli unici. Un nostro assistente costa 900 € e poi 149 € al mese. Il primo incontro è gratuito, a Padova o in video.
 
 ## Come lavoriamo
 - Ci racconti: Due righe, con parole tue. Le domande le facciamo noi.
