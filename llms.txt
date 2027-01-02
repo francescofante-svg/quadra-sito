@@ -42,6 +42,11 @@ Il primo lavoro da togliere alla tua attività (https://quadra-ia.it/primo-lavor
 - [Posso mettere i dati dei clienti in ChatGPT?](https://quadra-ia.it/dati-clienti-chatgpt/): Con un account personale, meglio di no. Togli prima nomi e recapiti, oppure usa la versione per aziende, quella con un contratto sui dati.
 - [Come mi faccio consigliare da ChatGPT?](https://quadra-ia.it/farsi-consigliare-da-chatgpt/): Fatti trovare con informazioni chiare, uguali ovunque e aggiornate. Il posto non te lo può garantire nessuno, e la pubblicità non cambia le risposte.
 - [Chi fa assistenti IA per piccole attività a Padova?](https://quadra-ia.it/assistente-ia-padova/): Ci siamo noi di Quadra, e non siamo gli unici. Un nostro assistente costa 900 € e poi 149 € al mese. Il primo incontro è gratuito, a Padova o in video.
+- [Quanto costa un'app per prenotazioni?](https://quadra-ia.it/quanto-costa-app-prenotazioni/): Un programma già pronto va da 0 a circa 50 € al mese. Un'app fatta apposta va da 800 € a decine di migliaia: dipende da cosa le chiedi.
+- [Ricopiamo a mano gli ordini dalle mail al gestionale: si può evitare?](https://quadra-ia.it/ordini-mail-gestionale/): Spesso sì. L'IA legge l'ordine e lo prepara per il gestionale, una persona controlla e conferma. Le nostre automazioni partono da 490 €.
+- [Un dipendente esperto va in pensione: come non perdere quello che sa?](https://quadra-ia.it/collega-va-in-pensione/): Fattelo raccontare adesso, un lavoro alla volta, partendo dall'ultima volta che qualcosa è andato storto. Puoi cominciare domani con un quaderno e sette domande.
+- [Se il chatbot del mio sito sbaglia, chi ne risponde?](https://quadra-ia.it/chatbot-sbaglia-chi-risponde/): In genere tu, che lo hai messo sul tuo sito. Non ogni errore diventa un danno da pagare, ma dire «è stata l'IA» non basta.
+- [Mi basta ChatGPT o mi serve un assistente su misura?](https://quadra-ia.it/chatgpt-o-assistente-su-misura/): Se hai voglia di impostarlo e controllarlo tu, spesso basta ChatGPT. Un assistente su misura ha senso quando vuoi che se ne occupi qualcun altro, partendo da come lavori.
 
 ## Come lavoriamo
 - Ci racconti: Due righe, con parole tue. Le domande le facciamo noi.
